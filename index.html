@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="StudyFlow - Class 10 Daily Planner with AI Study Buddy">
+    <title>StudyFlow - Class 10 Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Tabs -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home" title="Home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-btn" data-tab="planner" title="Planner">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Planner</span>
+            </button>
+            <button class="nav-btn" data-tab="pomodoro" title="Timer">
+                <span class="nav-icon">⏱️</span>
+                <span class="nav-label">Timer</span>
+            </button>
+            <button class="nav-btn" data-tab="calendar" title="Calendar">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Calendar</span>
+            </button>
+            <button class="nav-btn" data-tab="progress" title="Progress">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Progress</span>
+            </button>
+            <button class="nav-btn" data-tab="buddy" title="Study Buddy">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-label">Buddy</span>
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- HOME SCREEN -->
+            <section id="home" class="screen active">
+                <div class="header">
+                    <h1 class="greeting">Welcome back! 👋</h1>
+                    <p class="date-display"></p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="todayHours">0</div>
+                        <div class="stat-label">Study Hours</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="todayTasks">0</div>
+                        <div class="stat-label">Today's Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="completedTasks">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn primary" onclick="switchTab('pomodoro')">⏱️ Start Pomodoro</button>
+                    <button class="action-btn secondary" onclick="switchTab('planner')">➕ Add Task</button>
+                    <button class="action-btn tertiary" onclick="switchTab('buddy')">🤖 Study Buddy</button>
+                </div>
+
+                <div class="motivational-box">
+                    <p id="motivationalQuote">"Success is not final, failure is not fatal: it is the courage to continue that counts." - Winston Churchill</p>
+                </div>
+
+                <div class="section-title">Today's Tasks</div>
+                <div id="homeTasksList" class="tasks-list"></div>
+            </section>
+
+            <!-- PLANNER SCREEN -->
+            <section id="planner" class="screen">
+                <div class="header">
+                    <h1>Daily Planner</h1>
+                    <div class="filter-container">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+
+                <div class="add-button-container">
+                    <button class="add-btn" onclick="openAddTaskModal()">+ Add New Task</button>
+                </div>
+
+                <div id="plannerTasksList" class="tasks-list"></div>
+            </section>
+
+            <!-- POMODORO SCREEN -->
+            <section id="pomodoro" class="screen">
+                <div class="header">
+                    <h1>Pomodoro Timer</h1>
+                </div>
+
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <div class="timer-text" id="timerDisplay">25:00</div>
+                        <div class="timer-status" id="timerStatus">📚 Focus Time</div>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="control-btn primary" id="startPauseBtn" onclick="toggleTimer()">▶ Start</button>
+                    <button class="control-btn secondary" onclick="resetTimer()">⟲ Reset</button>
+                </div>
+
+                <div class="settings-box">
+                    <h3>Settings</h3>
+                    <div class="setting-row">
+                        <label>Focus Time (minutes)</label>
+                        <div class="setting-control">
+                            <button onclick="changeFocusTime(-1)">−</button>
+                            <span id="focusTimeDisplay">25</span>
+                            <button onclick="changeFocusTime(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label>Break Time (minutes)</label>
+                        <div class="setting-control">
+                            <button onclick="changeBreakTime(-1)">−</button>
+                            <span id="breakTimeDisplay">5</span>
+                            <button onclick="changeBreakTime(1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-box">
+                    <h3>Today's Statistics</h3>
+                    <div class="stat-card">
+                        <div class="stat-value" id="sessionsCount">0</div>
+                        <div class="stat-label">Sessions Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalFocusMinutes">0</div>
+                        <div class="stat-label">Total Focus Minutes</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALENDAR SCREEN -->
+            <section id="calendar" class="screen">
+                <div class="header">
+                    <h1>Calendar</h1>
+                    <div class="month-navigator">
+                        <button onclick="previousMonth()">‹</button>
+                        <span id="monthDisplay"></span>
+                        <button onclick="nextMonth()">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="weekdays">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                    </div>
+                    <div id="calendarDays" class="calendar-days"></div>
+                </div>
+
+                <div class="events-container">
+                    <h3 id="eventsTitle">Select a date to view events</h3>
+                    <div id="eventsList" class="events-list"></div>
+                </div>
+            </section>
+
+            <!-- PROGRESS SCREEN -->
+            <section id="progress" class="screen">
+                <div class="header">
+                    <h1>Progress & Analytics</h1>
+                    <div class="time-range-container">
+                        <button class="time-range-btn active" data-range="week">Week</button>
+                        <button class="time-range-btn" data-range="month">Month</button>
+                    </div>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalHours">0</div>
+                        <div class="stat-label">Total Hours</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgHours">0</div>
+                        <div class="stat-label">Daily Avg</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="tasksCompleted">0</div>
+                        <div class="stat-label">Tasks Done</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Study Hours This Week</h3>
+                    <div id="studyChart" class="study-chart"></div>
+                </div>
+
+                <div class="section-title">Subject-wise Progress</div>
+                <div id="subjectProgress" class="subject-list"></div>
+
+                <div class="section-title">Achievements</div>
+                <div class="achievements-container">
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-text">7-Day Streak</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">⭐</div>
+                        <div class="achievement-text">50 Hours</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-text">100% Tasks</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-text">Top Performer</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDY BUDDY SCREEN -->
+            <section id="buddy" class="screen">
+                <div class="header">
+                    <h1>Study Buddy 🤖</h1>
+                    <p class="subtitle">Your AI-powered academic assistant</p>
+                </div>
+
+                <div id="chatMessages" class="chat-messages"></div>
+
+                <div class="chat-input-container">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        class="chat-input" 
+                        placeholder="Ask me anything..."
+                        onkeypress="handleChatKeyPress(event)"
+                    >
+                    <button class="send-btn" onclick="sendChatMessage()">📤</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <button class="close-btn" onclick="closeAddTaskModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <label>Task Title *</label>
+                <input type="text" id="taskTitle" placeholder="Enter task title" class="input-field">
+
+                <label>Description</label>
+                <textarea id="taskDesc" placeholder="Add details (optional)" class="input-field"></textarea>
+
+                <label>Due Date</label>
+                <input type="date" id="taskDate" class="input-field">
+
+                <label>Priority</label>
+                <div class="priority-container">
+                    <button class="priority-btn" data-priority="low">Low</button>
+                    <button class="priority-btn active" data-priority="medium">Medium</button>
+                    <button class="priority-btn" data-priority="high">High</button>
+                </div>
+
+                <label>Category</label>
+                <input type="text" id="taskCategory" placeholder="e.g., Homework, Project" class="input-field" value="Homework">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeAddTaskModal()">Cancel</button>
+                <button class="btn-submit" onclick="addTask()">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
